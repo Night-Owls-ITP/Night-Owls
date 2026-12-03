@@ -1,0 +1,13 @@
+{
+  "name": "microservicio-facturas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Microservicio independiente para generar PDF de facturas",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "pdfkit": "^0.16.0"
+  }
+}
