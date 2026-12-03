@@ -7,7 +7,9 @@ import {
   ParseIntPipe,
   Patch,
   Post,
+  Res,
 } from '@nestjs/common';
+import type { Response } from 'express';
 import { Roles } from '../auth/roles.decorator';
 import { CreateFacturaDto } from './dto/create-factura.dto';
 import { UpdateFacturaDto } from './dto/update-factura.dto';
@@ -28,6 +30,20 @@ export class FacturasController {
   @Roles(UserRole.ADMINISTRADOR, UserRole.CAJERO)
   obtenerTodos() {
     return this.facturasService.obtenerTodos();
+  }
+
+  @Get(':id/pdf')
+  @Roles(UserRole.ADMINISTRADOR, UserRole.CAJERO)
+  async descargarPdf(
+    @Param('id', ParseIntPipe) id: number,
+    @Res() response: Response,
+  ): Promise<void> {
+    const pdf = await this.facturasService.generarPdf(id);
+    response.set({
+      'Content-Type': 'application/pdf',
+      'Content-Disposition': `attachment; filename="factura-${id}.pdf"`,
+    });
+    response.send(pdf);
   }
 
   @Get(':id')
